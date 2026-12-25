@@ -8,20 +8,6 @@ Pět interaktivních telefonů, dvě místa v jedné místnosti. Každý účast
 <img src="docs/vivo.png" width="30%" alt="Objektivy Vivo X200 Ultra">
 </p>
 
-## Nasazení na Vercel
-
-1. Rozbal ZIP a dej **jeho obsah** do vlastního repozitáře na GitHubu. V kořeni mají být vedle sebe složky `api`, `public`, `docs` a soubory `package.json`, `vercel.json` a `README.md`. Přihlašovací údaje do repozitáře nepatří.
-2. Na [Vercelu](https://vercel.com/new) importuj repozitář. Ponech kořen projektu, vyber **Other** a nepřidávej vlastní sestavovací příkaz. Výstupní složku `public` nastavuje vercel.json. Spusť **Deploy**. Bez připojené databáze půjde zatím používat simulátor a místní chat.
-3. Připoj k projektu [Upstash Redis](https://vercel.com/marketplace/upstash). Ve Vercelu otevři **Settings → Environment Variables**. Pro prostředí **Production** ověř, že máš jednu kompletní dvojici proměnných z následující tabulky. Při ručním nastavení zkopíruj z konzole Upstash HTTPS adresu REST API a token s právem zápisu.
-4. V **Deployments** u svého nasazení zvol **Redeploy**. Použij produkční adresu přes HTTPS. Kamarád musí mít přístup na tutéž adresu. Pro první test otevři běžné okno a druhé anonymní okno, případně dva různé telefony.
-
-| Co potřebuje server | Standardní název | Podporovaná alternativa |
-| --- | --- | --- |
-| URL rozhraní REST | `UPSTASH_REDIS_REST_URL` | `KV_REST_API_URL` |
-| Token pro čtení a zápis | `UPSTASH_REDIS_REST_TOKEN` | `KV_REST_API_TOKEN` |
-
-Použij pouze jednu sadu. Adresa začíná `https://`. Token pro čtení nestačí. Klíče patří pouze do proměnných na serveru. Po každé změně proměnných nasaď projekt znovu.
-
 ## Jak si napsat a zavolat
 
 1. Na prvním zařízení klepni nahoře na **Duo**, vyber třeba Xiaomi 14 a stiskni **Vytvořit pozvánku**.
@@ -36,14 +22,6 @@ Při čekání na hovor mějte stránku otevřenou v popředí. Web neumí syst�
 ## Když hovor zvoní, ale nespojí se
 
 Nejdřív povol mikrofon v systému i v prohlížeči. Zkontroluj, že jste oba na HTTPS. Zkus hovor na stejné Wi-Fi a potom přes mobilní data. Pokud na některých sítích selhává, může být potřeba [server TURN](https://webrtc.org/getting-started/turn-server), který přepošle zvuk mezi účastníky. Vercel ani Redis tuto práci nedělají.
-
-| Volitelná proměnná ve Vercelu | Význam |
-| --- | --- |
-| `STUN_URL` | Výchozí hodnota je `stun:stun.l.google.com:19302`. |
-| `TURN_URL` | Jedna nebo více adres oddělených čárkami, třeba `turn:relay.example.org:3478?transport=udp,turns:relay.example.org:5349?transport=tcp`. Nahraď je adresami své služby. |
-| `TURN_SECRET` | Sdílené tajemství serveru s podporou TURN REST, například coturn s volbou `use-auth-secret` a odpovídajícím `static-auth-secret`. |
-
-Pro TURN nastav obě proměnné a znovu nasaď projekt. Server vydává hodinové přihlašovací údaje. Běžné statické heslo uživatele TURN sem nepatří.
 
 ## Fotoaparáty, 3D a mobil
 
